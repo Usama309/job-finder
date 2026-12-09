@@ -1,0 +1,14 @@
+{
+  "categories": {
+    "crm_platforms": ["GoHighLevel", "GHL", "HighLevel", "HubSpot", "HubSpot admin", "HubSpot specialist", "HubSpot consultant", "HubSpot onboarding", "Salesforce admin", "Pipedrive", "Zoho CRM", "Keap", "ActiveCampaign"],
+    "automation_tools": ["Zapier", "Make.com", "n8n", "Workato", "Power Automate"],
+    "roles": ["CRM automation", "CRM specialist", "CRM administrator", "CRM implementation", "CRM consultant", "marketing automation", "workflow automation", "automation specialist", "automation engineer", "AI automation", "AI implementation", "AI agent developer", "AI engineer automation", "Voice AI", "Vapi", "Retell", "conversational AI", "chatbot developer", "RevOps", "revenue operations", "implementation specialist"],
+    "industry_specific": ["Legal CRM", "Real estate CRM"]
+  },
+  "relevance_terms": [
+    "crm", "gohighlevel", "highlevel", "ghl", "hubspot", "salesforce", "pipedrive", "zoho", "keap", "activecampaign", "zapier", "n8n", "make.com", "workato", "power automate", "automation", "automate", "workflow", "revops", "revenue operations", "marketing automation", "implementation", "onboarding specialist", "chatbot", "voicebot", "voice ai", "vapi", "retell", "conversational ai", "ai agent", "ai automation", "ai implementation", "ai engineer"
+  ],
+  "exclude_title_terms": [
+    "qa", "tester", "test automation", "sdet", "quality assurance", "sales representative", "sales rep", "sales development", "sales engineer", "sales operations", "account executive", "bdr", "sdr", "business development", "closer", "appointment setter", "commission", "data entry", "virtual assistant", "customer success", "solutions engineer", ".net developer", "java developer", "director", "vice president", "vp"
+  ]
+}

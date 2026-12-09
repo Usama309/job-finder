@@ -1,0 +1,37 @@
+{
+  "title_weights": {
+    "gohighlevel": 40,
+    "highlevel": 40,
+    "ghl": 40,
+    "hubspot": 35,
+    "crm automation": 30,
+    "marketing automation": 30,
+    "ai implementation": 30,
+    "voice ai": 30,
+    "vapi": 30,
+    "retell": 30,
+    "conversational ai": 30,
+    "crm": 20,
+    "automation": 15,
+    "workflow": 15,
+    "zapier": 15,
+    "make.com": 15,
+    "n8n": 15,
+    "ai engineer": 15,
+    "ai agent": 15
+  },
+  "bonus": {
+    "worldwide": 15,
+    "pakistan": 15,
+    "unspecified": 0,
+    "contract_freelance": 5,
+    "easy_apply": 5,
+    "salary_listed": 5
+  },
+  "penalty": {
+    "seniority": 5,
+    "seniority_terms": ["senior", "lead", "head"]
+  },
+  "threshold": 30,
+  "contract_terms": ["contract", "freelance"]
+}

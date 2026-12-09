@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Secrets
+.env
+credentials.json
+service-account.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Launchd local cron logs
+.launchd.stdout.log
+.launchd.stderr.log
+
+# Retired local-scraper artifacts
+.scheduler.stdout.log
+.scheduler.stderr.log
+.launchd.stdout.log
+.launchd.stderr.log
+.claude/

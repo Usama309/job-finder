@@ -1,0 +1,16 @@
+{
+  "url": "https://www.userinterviews.com/studies",
+  "tools": [
+    "gohighlevel", "highlevel", "hubspot", "zapier", "make.com", "n8n", "vapi",
+    "retell", "elevenlabs", "salesforce", "zoho", "pipedrive", "activecampaign",
+    "crm", "marketing automation", "workflow automation", "ai agent", "chatbot",
+    "claude", "chatgpt", "notion", "slack", "google workspace", "karbon",
+    "laravel", "next.js", "supabase"
+  ],
+  "raffle_terms": ["chance to win", "raffle", "sweepstakes", "entered to win"],
+  "restricted_terms": [
+    "us only", "us-only", "usa only", "united states only", "uk only",
+    "canada only", "us residents", "residents of the us", "must live in",
+    "must be located in"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "worldwide_terms": [
+    "worldwide",
+    "anywhere",
+    "global",
+    "work from anywhere"
+  ],
+  "pakistan_terms": [
+    "pakistan",
+    "karachi",
+    "lahore",
+    "islamabad",
+    "rawalpindi"
+  ],
+  "plain_remote_terms": [
+    "remote",
+    "fully remote",
+    "100% remote"
+  ],
+  "restriction_phrases": [
+    "us only",
+    "usa only",
+    "united states only",
+    "must be located in",
+    "must reside in",
+    "authorized to work in",
+    "work authorization",
+    "w2",
+    "citizens only",
+    "us citizen",
+    "uk only",
+    "eu only",
+    "canada only",
+    "us citizens"
+  ],
+  "onsite_terms": [
+    "on-site",
+    "onsite",
+    "in-office",
+    "hybrid"
+  ],
+  "region_terms": [
+    "asia",
+    "apac"
+  ],
+  "filler_words": [
+    "in",
+    "the",
+    "of",
+    "and",
+    "or",
+    "from",
+    "world",
+    "work",
+    "any",
+    "country",
+    "countries"
+  ]
+}

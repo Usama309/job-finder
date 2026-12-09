@@ -1,0 +1,16 @@
+{
+  "glassdoor_domains": {
+    "United States": "www.glassdoor.com",
+    "United Kingdom": "www.glassdoor.co.uk",
+    "Germany": "www.glassdoor.de",
+    "France": "www.glassdoor.fr",
+    "Netherlands": "www.glassdoor.nl",
+    "Ireland": "www.glassdoor.ie"
+  },
+  "adzuna_countries": ["us", "gb", "de", "fr", "nl", "ie"],
+  "scrapingant": {
+    "_comment": "Glassdoor runs via ScrapingAnt (CF-bypass, cloud). Free plan = ~1000 browser fetches/month. daily_keyword_cap keeps usage under budget: cap × (glassdoor countries) × 30 must stay < 1000. With 2 kw × 6 endpoints × 30 = 360/month.",
+    "daily_keyword_cap": 2
+  },
+  "comments": "Glassdoor (6 western) scrapes via ScrapingAnt daily. Adzuna covers 6 western markets hourly-ish. Indeed jobs arrive via JSearch aggregation. LinkedIn/Remotive/RemoteOK/WWR are global."
+}
