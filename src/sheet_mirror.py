@@ -8,13 +8,12 @@ import json
 import logging
 import os
 import sys
-import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import psycopg2.extras
 
-from src.notify import NtfyClient, redact
+from src.notify import NtfyClient
 from src.scoring import load_scoring_config
 from src.supabase_sink import SupabaseSink
 
@@ -22,7 +21,6 @@ log = logging.getLogger(__name__)
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "sheet.json"
 PKT = timezone(timedelta(hours=5))
-FAILURE_BODY_CHARS = 800
 FORMULA_PREFIXES = ("=", "+", "-", "@")
 KIND_LABELS = {"worldwide": "Worldwide", "pakistan": "Pakistan", "unspecified": "Remote"}
 
@@ -128,10 +126,12 @@ def main() -> int:
         return 0
     try:
         counts = run(sheet_id, os.environ.get("GOOGLE_SHEETS_CREDS", ""))
-    except Exception:
+    except Exception as e:
+        # Only the error type goes out: tracebacks here can carry service-account details.
+        log.error("sheet sync failed: %s", type(e).__name__)
         NtfyClient().send(
             title="Job sheet sync failed",
-            body=redact(traceback.format_exc())[-FAILURE_BODY_CHARS:],
+            body=f"Google Sheet sync failed ({type(e).__name__}). Jobs are still saved; see the GitHub Actions log.",
             priority=3,
         )
         return 1

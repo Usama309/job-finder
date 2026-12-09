@@ -81,6 +81,8 @@ def test_main_exits_1_and_alerts_on_failure(monkeypatch, mocker):
     send = mocker.patch.object(sheet_mirror.NtfyClient, "send", return_value=True)
     assert sheet_mirror.main() == 1
     assert send.call_args.kwargs["title"] == "Job sheet sync failed"
+    assert send.call_args.kwargs["body"].startswith("Google Sheet sync failed (RuntimeError)")
+    assert "boom" not in send.call_args.kwargs["body"]
 
 
 def test_main_skips_when_not_configured(monkeypatch, mocker):
