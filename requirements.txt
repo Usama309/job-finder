@@ -8,3 +8,4 @@ responses==0.25.3
 aiohttp==3.10.10
 psycopg2-binary==2.9.9
 playwright==1.49.1
+gspread==6.1.4

@@ -1,4 +1,4 @@
-# Job Scraper — Claude Code Project Router
+# Job Finder - Claude Code Project Router
 
 Inherits all rules from `~/.claude/CLAUDE.md`.
 
@@ -12,7 +12,7 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - HTTP: `requests` with rotating User-Agent + exponential-backoff retry
 - Parsing: `feedparser` (RSS), `beautifulsoup4` (HTML)
 - Browser: Playwright Chromium (studies page, digest run only)
-- Storage: Supabase Postgres only (no Google Sheets)
+- Storage: Supabase Postgres (source of truth); Google Sheet "Job Finder - Jobs" is a read-only mirror (tabs Matches and All jobs), rewritten by `src/sheet_mirror.py`
 - Notifications: WhatsApp via CallMeBot, ntfy fallback and health alerts
 - CI: GitHub Actions (`ubuntu-latest`, US IP)
 
@@ -29,7 +29,8 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - `src/whatsapp.py` - CallMeBot client
 - `src/studies.py` + `config/studies.json` - paid studies from the public User Interviews page
 - `src/notify.py` - `NtfyClient`
-- `src/daily_report.py` - legacy daily ntfy report (its workflow is disabled after merge)
+- `src/sheet_mirror.py` + `config/sheet.json` - mirrors the last 30 days of `scraped_jobs` to the Google Sheet (secrets `SHEET_ID`, `GOOGLE_SHEETS_CREDS`, service account scraper@job-scraper-496304); runs as its own `continue-on-error` step after scrape-3h and the digest, so a Sheet failure never stops scraping
+- `src/daily_report.py` - legacy daily ntfy report (its workflow is disabled)
 - `src/sources/base.py` - `HTTPClient` with UA rotation, retry, jitter; `src/sources/*.py` - one file per source
 - `config/keywords.json`, `config/filters.json`, `config/countries.json` - search keywords, salary floor, country data; the source schedule map is `SCHEDULE_TO_SOURCES` in `src/main.py`
 - `migrations/` - SQL migrations, applied by hand (currently `2026-12-09-digest.sql`)
@@ -42,7 +43,8 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - `scrape-daily.yml` - cron `30 6 * * *`, `--window 24h --sources daily` (Glassdoor via ScrapingAnt)
 - `scrape-manual.yml` - `workflow_dispatch` with a window choice, `--sources all`
 - `digest.yml` - cron `0 4 * * *` and `0 16 * * *` plus `workflow_dispatch`; installs Chromium, runs `python -m src.digest`; `concurrency: digest`, 10 minute timeout
-- `daily-report.yml` - legacy, to be disabled with `gh workflow disable` after merge
+- `daily-report.yml` - legacy, disabled
+- Repo: public `Usama309/job-finder` (unlimited Actions minutes). The private `Usama309/job-scraper` is the archive; its workflows are disabled. Never commit personal data (phone, ntfy topic, emails): this repo is public
 
 ## Project Governance
 
@@ -56,4 +58,4 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - No em dashes in digest text (WhatsApp and ntfy output); use hyphens or plain sentences
 - Studies come only from the public User Interviews page, with no login and no credentials
 - Glassdoor may return 0 results (Cloudflare blocks) - this is expected and handled
-- Run tests with `.venv/bin/python -m pytest` (221 tests, all pass)
+- Run tests with `.venv/bin/python -m pytest` (229 tests, all pass)
