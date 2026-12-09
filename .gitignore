@@ -31,3 +31,5 @@ Thumbs.db
 .launchd.stdout.log
 .launchd.stderr.log
 .claude/
+# macOS folder icons (cloud sync)
+Icon?
