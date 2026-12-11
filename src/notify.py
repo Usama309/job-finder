@@ -18,9 +18,9 @@ _PUNCT_MAP = {
 
 
 SECRET_ENV_VARS = (
-    "SUPABASE_DB_URL", "NTFY_TOKEN", "CALLMEBOT_APIKEY",
+    "SUPABASE_DB_URL", "NTFY_TOKEN", "HUB_TOPIC",
     "ADZUNA_APP_KEY", "RAPIDAPI_KEY", "SCRAPINGANT_API_KEY",
-    "CALLMEBOT_PHONE", "NTFY_TOPIC", "SHEET_ID",
+    "NTFY_TOPIC", "SHEET_ID",
 )
 _URL_USERINFO_RE = re.compile(r"([A-Za-z][A-Za-z0-9+.-]*://)\S*@")
 _MIN_SECRET_LEN = 4
@@ -64,9 +64,9 @@ def _ascii_header(s: str) -> str:
 
 
 class NtfyClient:
-    def __init__(self):
-        self.topic = os.environ.get("NTFY_TOPIC", "")
-        self.token = os.environ.get("NTFY_TOKEN", "")
+    def __init__(self, topic: str | None = None, token: str | None = None):
+        self.topic = topic if topic is not None else os.environ.get("NTFY_TOPIC", "")
+        self.token = token if token is not None else os.environ.get("NTFY_TOKEN", "")
         self.base = "https://ntfy.sh"
 
     def send(self, *, title: str, body: str, priority: int = 3) -> bool:

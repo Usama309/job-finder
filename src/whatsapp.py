@@ -1,59 +1,34 @@
+"""Sends the digest to WhatsApp through the Unified Hub on Usama's Mac.
+
+GitHub Actions cannot reach the Mac, so each message is posted to the private ntfy topic HUB_TOPIC. The Hub reads
+that topic every 2 minutes and sends each message in full to his personal WhatsApp chat (its FORWARD_TOPICS).
+"""
 import logging
 import os
-import time
-
-import requests
 
 from src.notify import NtfyClient
 
 
 log = logging.getLogger(__name__)
 
-CALLMEBOT_URL = "https://api.callmebot.com/whatsapp.php"
-SEND_GAP_SECONDS = 3
-REQUEST_TIMEOUT_SECONDS = 30
-HEALTH_ALERT_BODY = "WhatsApp digest send failed, sent via ntfy instead"
-_SUCCESS_MARKERS = ("message queued", "message sent")
+HUB_TITLE = "Job digest"
+HEALTH_ALERT_BODY = "Posting the digest for the Hub (WhatsApp) failed, sent via ntfy instead"
 
 
-class CallMeBotClient:
-    def __init__(self, phone: str | None = None, apikey: str | None = None):
-        self.phone = phone if phone is not None else os.environ.get("CALLMEBOT_PHONE", "")
-        self.apikey = apikey if apikey is not None else os.environ.get("CALLMEBOT_APIKEY", "")
-        self._has_sent = False
-
-    def send(self, text: str) -> bool:
-        """Send one WhatsApp message. Never raises; never logs the key or full URL."""
-        if not self.phone or not self.apikey:
-            log.warning("CALLMEBOT_PHONE/CALLMEBOT_APIKEY not set, skipping WhatsApp")
-            return False
-        if self._has_sent:
-            time.sleep(SEND_GAP_SECONDS)
-        self._has_sent = True
-        try:
-            resp = requests.get(
-                CALLMEBOT_URL,
-                params={"phone": self.phone, "text": text, "apikey": self.apikey},
-                timeout=REQUEST_TIMEOUT_SECONDS,
-            )
-        except requests.RequestException as e:
-            log.warning("CallMeBot request failed: %s", type(e).__name__)
-            return False
-        body = resp.text.lower()
-        ok = resp.status_code == 200 and any(marker in body for marker in _SUCCESS_MARKERS)
-        if not ok:
-            log.warning("CallMeBot rejected message (HTTP %s)", resp.status_code)
-        return ok
+def hub_client() -> NtfyClient:
+    """The Hub topic, read by the Hub without a token, so it is posted to without one."""
+    return NtfyClient(topic=os.environ.get("HUB_TOPIC", ""), token="")
 
 
 def deliver(messages: list[str]) -> str:
-    """WhatsApp first. On any failure resend every message via ntfy.
+    """Hub (WhatsApp) first. On any failure resend every message via the usual ntfy topic.
 
-    Returns "whatsapp", "ntfy" (fallback worked, health alert sent) or "failed".
+    Returns "whatsapp" (handed to the Hub), "ntfy" (fallback worked, health alert sent) or "failed".
     """
-    client = CallMeBotClient()
-    if all(client.send(message) for message in messages):
+    hub = hub_client()
+    if all(hub.send(title=HUB_TITLE, body=message) for message in messages):
         return "whatsapp"
+    log.warning("Hub topic post failed, falling back to ntfy")
     ntfy = NtfyClient()
     delivered = [ntfy.send(title="Job digest", body=message) for message in messages]
     if not all(delivered):

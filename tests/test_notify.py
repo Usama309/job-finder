@@ -99,9 +99,9 @@ def test_ntfy_send_returns_false_on_500(monkeypatch, responses):
     assert NtfyClient().send(title="t", body="b") is False
 
 
-def test_redact_masks_phone_and_topic(monkeypatch):
+def test_redact_masks_hub_and_ntfy_topics(monkeypatch):
     from src.notify import redact
-    monkeypatch.setenv("CALLMEBOT_PHONE", "+923001234567")
+    monkeypatch.setenv("HUB_TOPIC", "hub-topic-abc")
     monkeypatch.setenv("NTFY_TOPIC", "secret-topic-xyz")
-    out = redact("send to +923001234567 on secret-topic-xyz failed")
-    assert "923001234567" not in out and "secret-topic-xyz" not in out
+    out = redact("post to hub-topic-abc and secret-topic-xyz failed")
+    assert "hub-topic-abc" not in out and "secret-topic-xyz" not in out

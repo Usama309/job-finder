@@ -4,7 +4,7 @@ Inherits all rules from `~/.claude/CLAUDE.md`.
 
 ## Project Overview
 
-Free-tier remote job scraper that stores everything in Supabase (Postgres). It pulls from APIs (Remotive, RemoteOK, WeWorkRemotely, Adzuna, JSearch) and HTML sources (LinkedIn, Glassdoor via ScrapingAnt; Glassdoor is the only ScrapingAnt source and there is no Indeed source), dedupes by sha256(title+company), applies a location rule, scores each job, and sends a twice-daily digest of new matches by WhatsApp (CallMeBot) with ntfy as fallback. The digest also includes paid research studies from the public User Interviews page.
+Free-tier remote job scraper that stores everything in Supabase (Postgres). It pulls from APIs (Remotive, RemoteOK, WeWorkRemotely, Adzuna, JSearch) and HTML sources (LinkedIn, Glassdoor via ScrapingAnt; Glassdoor is the only ScrapingAnt source and there is no Indeed source), dedupes by sha256(title+company), applies a location rule, scores each job, and sends a twice-daily digest of new matches by WhatsApp through Usama's Unified Hub (posted to the private ntfy topic `HUB_TOPIC`, which the Hub forwards to his personal chat) with ntfy as fallback. The digest also includes paid research studies from the public User Interviews page.
 
 ## Tech Stack
 
@@ -13,7 +13,7 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - Parsing: `feedparser` (RSS), `beautifulsoup4` (HTML)
 - Browser: Playwright Chromium (studies page, digest run only)
 - Storage: Supabase Postgres (source of truth); Google Sheet "Job Finder - Jobs" is a read-only mirror (tabs Matches and All jobs), rewritten by `src/sheet_mirror.py`
-- Notifications: WhatsApp via CallMeBot, ntfy fallback and health alerts
+- Notifications: WhatsApp via the Unified Hub (ntfy topic `HUB_TOPIC`, Hub setting `FORWARD_TOPICS`), ntfy fallback and health alerts
 - CI: GitHub Actions (`ubuntu-latest`, US IP)
 
 ## Key Files
@@ -26,7 +26,7 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - `src/supabase_sink.py` - upserts jobs; `alerted_at` is read and updated by `src/digest.py`
 - `src/digest.py` - digest entry point (`python -m src.digest`, exits 1 on failure)
 - `src/digest_format.py` - builds the digest message text
-- `src/whatsapp.py` - CallMeBot client
+- `src/whatsapp.py` - `deliver()`: posts the digest to `HUB_TOPIC` for the Hub, falls back to `NTFY_TOPIC`
 - `src/studies.py` + `config/studies.json` - paid studies from the public User Interviews page
 - `src/notify.py` - `NtfyClient`
 - `src/sheet_mirror.py` + `config/sheet.json` - mirrors the last 30 days of `scraped_jobs` to the Google Sheet (secrets `SHEET_ID`, `GOOGLE_SHEETS_CREDS`, service account scraper@job-scraper-496304); runs as its own `continue-on-error` step after scrape-3h and the digest, so a Sheet failure never stops scraping
@@ -56,6 +56,7 @@ Free-tier remote job scraper that stores everything in Supabase (Postgres). It p
 - Adzuna is capped at 250 calls/month; JSearch at 150 calls/month - never move them to the 3-hourly schedule
 - `alerted_at` is set only after a successful delivery, so a failed send is retried at the next digest and never lost or repeated
 - No em dashes in digest text (WhatsApp and ntfy output); use hyphens or plain sentences
+- The Hub only runs on the Mac: a digest posted while the Mac is off reaches WhatsApp when it wakes, within about 12 hours (ntfy.sh keeps messages that long)
 - Studies come only from the public User Interviews page, with no login and no credentials
 - Glassdoor may return 0 results (Cloudflare blocks) - this is expected and handled
-- Run tests with `.venv/bin/python -m pytest` (229 tests, all pass)
+- Run tests with `.venv/bin/python -m pytest` (220 tests, all pass)
