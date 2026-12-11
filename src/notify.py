@@ -81,6 +81,6 @@ class NtfyClient:
         try:
             resp = requests.post(url, data=body.encode("utf-8"), headers=headers, timeout=10)
         except Exception as e:
-            log.warning(f"ntfy push failed: {e}")
+            log.warning(f"ntfy push failed: {redact(str(e))}")
             return False
         return resp.ok
